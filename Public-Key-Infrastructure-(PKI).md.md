@@ -1,6 +1,7 @@
 # Public Key Infrastructure (PKI)
 ## Why does this topic matters
--
+- This topic matters because PKIs allow us to navigate and browse the web in a secure method. 
+- Without PKIs we would be susceptible to espionage, malware injection, and other threats. Having an established and trusted public key infrastructure will improve overall security on the web. 
 ### Name the three main components which make up PKI.
 - The three main components that makes up a PKI are:
    - Certificate Authority (CA): A trusted party signing the document associating the key with the device, the documents are called certificates. 
