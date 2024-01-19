@@ -153,4 +153,4 @@
 ## Switch Statements 
 - This discusses switch statements in PowerShell. Okay, I'm going to start by showing you something, write-host. What I want to do here is get the date, you can use the get-date function. You open two parentheses, type in (get-date). Close one parenthesis, put in a period, and then whatever you're looking for, in this case, let's say dayofyear. and press Enter, and there you go. It's 99th day of the year.
    - Example
-      - write-host ((get-date).dayofyear)                                                                          
+      - **write-host ((get-date).dayofyear)**                                                                          
