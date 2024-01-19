@@ -84,4 +84,42 @@
       - **Get-Help * | Where { $_synopsis -Match "path" } | ft name, synopsis -auto**
    - Like synopses for example, and the example here searches the synopsis of all help functions, cmdlets and aliases, and returns anything that contains the string path. The main takeaway here as I kind of indicated earlier, is that mastering Get-Help is its own major topic, and it will become a regular part of your routine when you're working with PowerShell.
 ## Understanding PowerShell Help File syntax
--                   
+- The cmdlet we will use is get-help, type it and press enter. 
+   - You will see description followed by a other information.
+- There are two other commands that you can use. 
+  - The first is help, go ahead and type that and press enter. 
+     - As you can see, we have the very same information topic, short description, long description, and so on. 
+     - If we use a pipe and then the more command. Every time You press enter, you can move down one line, or if you press space, and entire page. 
+   - The second is man, if you go ahead and type that and press enter. You will see it has the exact same results.
+- Now, with Get-Help, what I want to do is I want to see actual help on a specific topic. So I will use the up arrow to bring the command back, and then put a space and then type in server and press Enter. Now what happens here is we see all sorts of information from the help system on   
+   - Example
+      - **get-help server**    
+- Now that's great, and if I wanted to get help, say, specifically on server manager, get-help space and then type in servermanager and press enter.
+   - Example
+      - **get-help servermanager**
+- You can see that we have two functions from the help system that we can actually drill down on. If we want to use PowerShell to do some sort of interaction with servermanager. 
+- I am going to show you something that's a little bit complicated. This is where the syntax gets really complicated. and it'll take sometime for you to familiarize yourself with the syntax.
+- I'm going to use get-help. And what I want to do here is I want to dig into all the help topics that contain a string. In this case, I'll say path, so the string will be path. I actually want to search the synopsis, so not the actual command names themselves but the actual synopsis that the PowerShell help provides.  
+- So get-help* and here's where I use the pipe. So it's right above the a Shift key on the right-hand side. Just like that and then a space and then where. And then inside braces, I'm going to use curly braces, and this is where we actually have the string information. So, the $_.synopsis-match. and then in quotation marks, path, opening ad closing quotation marks, and then close that brace. Now, I'm going to put a space and add another pipe. And, I'm going to use ft, feature name, f is short for feature, name, synopsis. And then, -auto.   
+- Now again, this is sort of the other end of what I showed you earlier with the PowerShell help. So, this is a kind of complicated syntax to grasp. And over time, you'll understand when you use the help system that you can do things like this to drill right down into the deepest parts of the help system. I'll go ahead and press Enter, and it might take a second to search and, there you go.
+   - Example
+      - **get-help \* | where {$_.synopsis -match "path"} | ft name.synopsis -auto**  
+- So what this cmdlet did was bring back anything under the synopsis. Remember, we're not talking now about the name, we're talking about synopsis that has the word path in it. And, you will see some ellipsis marks there, that just means there's more information in these actual commands. 
+- But you can see that the word path has been brought up and that's great because that allows us to look for specific things. In this case, if I wanted to find all the PowerShell functions, cmdlets and aliases that in the description had some sort of path operation.
+## Comparison operators
+- We will discuss PowerShell's comparison operators. Now PowerShell is well named. It's got power right in its name and you can use comparison operators in PowerShell to actually create functions and all sort of scripts on the fly. So let' take a look at the comparison operators. 
+- The first one is greater than, so let's try this, **10 -gt 20**, the **-gt** stands for **greater than**. If you run it, you will get the return false because 10 is not greater than 20, so we get a **false result**. 
+- If you try the inverse, **20 -gt 10**, you will get a **true result**.
+- So you can start to use comparison operators to incorporate programmability into your work with PowerShell. 
+- Let's take a look at the other comparison operators. So for example, there's less than. **So it's LT, -lt**. 10 is less than 20 (**10 -lt 20**). If we run this, we get a true result. 
+- Then there's equals, so **20 -eq 15+5**, is 20 equals (to) 15 minus 5. the result is false. So we can actually test equality. I'm going to bring that back up with the up arrow and this time change that second value to 6.
+    - **20 -eq 15+6** would return **false**.  
+- There's also not equals. So **20 -ne 15+5**, **-ne stands for not equals**, there we get a false return.
+- So let's try this, **30 -ge 20**, **-ge** is for **greater than or equal to**. For this we get back true. 
+- And then there is less than or equal to, **20 -le 30**, **-le** for **less than or equal to**. For that we get true.  
+- You can even use a comparison operator with strings. This becomes very helpful, for example, start a quotation mark there. 
+   - **"Hello" -eq "hello"**, **-eq** for equals, and obviously that will come back as true. 
+- If I bring that back up though, let's change that last character to a zero. We will get a false return because the two strings are not equivalent.  
+- You can come to understand how to compare strings, for example, **"chrome" -ne "Firefox"**, and we get a true because the two aren't equal to each other. 
+- So once we start to work with the comparison operators, and plug those into the other functionality you're going to learn about PowerShell, you can start to create some fantastic, extremely powerful scripts and commands with single lines or just a couple of lines using the comparison operators as one of your tools.  
+                                                                     
