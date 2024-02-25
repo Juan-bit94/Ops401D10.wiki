@@ -1,5 +1,7 @@
 # SQLi with Burp Suite, WebGoat
 ## Why does this topic matter?
+- SQL injection attacks and web application security are critical concerns for organizations across industries. Addressing SQL injection vulnerabilities and implementing robust security measures, an organization can protect sensitive data.
+- They can also maintain trust and reputation, comply with regulatory requirements, ensure business continuity, and mitigate cybersecurity risks effectively.
 ### What is SQL injection?
 - SQL injection is when an attacker is able to manipulate a SQL query that is sent to a database through a web application. 
 - This vulnerability arises when the web application does not properly validate or sanitize user input before including it in SQL queries that are executed against the database.
@@ -11,4 +13,7 @@
 1. Use Parameterized Queries (Prepared Statements)
 2. Input Validation and Sanitization
 3. Least Privilege Principle
+4. Database Firewall and WAF
 ## Things I want to know more about.
+- I would like to know more about real world examples of SQL injection attacks and security breaches. 
+- I would like to know more about data base security against Sql injection attacks.
